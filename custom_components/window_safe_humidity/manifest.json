@@ -1,0 +1,15 @@
+{
+  "domain": "window_safe_humidity",
+  "name": "Window Safe Humidity",
+  "codeowners": [
+    "@Nautilus52"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Nautilus52/window_safe_humidity",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Nautilus52/window_safe_humidity/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

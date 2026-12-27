@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Window Safe Humidity",
+        "description": "Shared settings. Add your rooms after this.",
+        "data": {
+          "humidifier_entity": "Whole-house humidifier",
+          "dehumidifier_entity": "Whole-house dehumidifier",
+          "control_temperature": "Thermostat temperature",
+          "control_dew_point": "Dew point at the thermostat",
+          "control_window": "Windows near the thermostat",
+          "outdoor_temperature": "Outdoor temperature",
+          "outage_entity": "Outage sensor"
+        },
+        "data_description": {
+          "control_temperature": "Temperature at the thermostat whose humidity reading the system controls on.",
+          "control_window": "Optional. The humidifier is switched off while this is open.",
+          "outage_entity": "Optional. While this is on, nothing is changed and portable humidifiers are off."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Already set up. Add rooms to the existing entry."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Shared settings",
+        "data": {
+          "humidifier_entity": "Whole-house humidifier",
+          "dehumidifier_entity": "Whole-house dehumidifier",
+          "control_temperature": "Thermostat temperature",
+          "control_dew_point": "Dew point at the thermostat",
+          "control_window": "Windows near the thermostat",
+          "outdoor_temperature": "Outdoor temperature",
+          "outage_entity": "Outage sensor"
+        },
+        "data_description": {
+          "control_temperature": "Temperature at the thermostat whose humidity reading the system controls on.",
+          "control_window": "Optional. The humidifier is switched off while this is open.",
+          "outage_entity": "Optional. While this is on, nothing is changed and portable humidifiers are off."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Room",
+      "initiate_flow": {
+        "user": "Add room",
+        "reconfigure": "Change room"
+      },
+      "step": {
+        "user": {
+          "title": "Room",
+          "description": "k says how cold the glass gets: 0 = room temperature, 1 = outdoor temperature. About 0.2 for triple pane, 0.45 for old double pane, 0.6 behind drawn curtains. If a window fogs while its headroom is above 0, raise k by 0.05.",
+          "data": {
+            "name": "Name",
+            "temperature": "Temperature sensor",
+            "dew_point": "Dew point sensor",
+            "window": "Window sensor",
+            "k_drawn": "k (curtains drawn, or no curtains)",
+            "k_open": "k with curtains open",
+            "k_drawn_film": "k with window film, curtains drawn",
+            "k_open_film": "k with window film, curtains open"
+          },
+          "data_description": {
+            "window": "Optional. The room is left out while this is open.",
+            "k_open": "Leave empty if it makes no difference. The same goes for the two below."
+          }
+        },
+        "reconfigure": {
+          "title": "Room",
+          "description": "k says how cold the glass gets: 0 = room temperature, 1 = outdoor temperature. About 0.2 for triple pane, 0.45 for old double pane, 0.6 behind drawn curtains. If a window fogs while its headroom is above 0, raise k by 0.05.",
+          "data": {
+            "name": "Name",
+            "temperature": "Temperature sensor",
+            "dew_point": "Dew point sensor",
+            "window": "Window sensor",
+            "k_drawn": "k (curtains drawn, or no curtains)",
+            "k_open": "k with curtains open",
+            "k_drawn_film": "k with window film, curtains drawn",
+            "k_open_film": "k with window film, curtains open"
+          },
+          "data_description": {
+            "window": "Optional. The room is left out while this is open.",
+            "k_open": "Leave empty if it makes no difference. The same goes for the two below."
+          }
+        }
+      },
+      "error": {
+        "name_used": "This name is already used."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "portable": {
+      "entry_type": "Portable humidifier",
+      "initiate_flow": {
+        "user": "Add portable humidifier",
+        "reconfigure": "Change portable humidifier"
+      },
+      "step": {
+        "user": {
+          "title": "Portable humidifier",
+          "description": "A plug-in humidifier that keeps one room at its own dew point between two times.",
+          "data": {
+            "name": "Name",
+            "room": "Room",
+            "switch_entity": "Switch or smart plug",
+            "power_sensor": "Power sensor",
+            "enable_entity": "Only while this is on",
+            "start_time": "From",
+            "stop_time": "Until",
+            "notify_script": "Notification script"
+          },
+          "data_description": {
+            "power_sensor": "Optional. Used to notice an empty tank.",
+            "notify_script": "Optional script that is run with 'title' and 'message'."
+          }
+        },
+        "reconfigure": {
+          "title": "Portable humidifier",
+          "description": "A plug-in humidifier that keeps one room at its own dew point between two times.",
+          "data": {
+            "name": "Name",
+            "room": "Room",
+            "switch_entity": "Switch or smart plug",
+            "power_sensor": "Power sensor",
+            "enable_entity": "Only while this is on",
+            "start_time": "From",
+            "stop_time": "Until",
+            "notify_script": "Notification script"
+          },
+          "data_description": {
+            "power_sensor": "Optional. Used to notice an empty tank.",
+            "notify_script": "Optional script that is run with 'title' and 'message'."
+          }
+        }
+      },
+      "error": {
+        "name_used": "This name is already used."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved.",
+        "no_rooms": "Add the room first."
+      }
+    }
+  }
+}
